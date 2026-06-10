@@ -1,0 +1,63 @@
+### Task 2: Named Volumes
+1. Create a named volume
+2. Run the same database container, but this time **attach the volume** to it
+3. Add some data, stop and remove the container
+4. Run a brand new container with the **same volume**
+5. Is the data still there?
+
+**Verify:** `docker volume ls`, `docker volume inspect`
+______________________________________________________________________________
+
+Step 1 Create one volume: 
+docker volume create volume
+______________________________________________________________________________
+
+step 2
+
+docker run -d --name mysql21 -v volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root mysql:latest
+
+Login
+docker exec -it mysql21 mysql -u root -p
+______________________________________________________________________________
+
+step 3  Create some data rows , coloum
+
+CREATE DATABASE devopsdb;
+Use devopsdb;
+
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    role VARCHAR(50)
+);
+
+Insert Data
+
+INSERT INTO employees (name, role) VALUES
+('Sarvesh', 'DevOps Engineer'),
+('Amit', 'Backend Developer'),
+('Neha', 'QA Engineer');
+('dipak', 'HR Manager');
+
+vefiy SELECT * FROM employees;
+
+docker ps 
+docker stop ....
+docker rm ....
+______________________________________________________________________________
+
+step 4
+docker run -d --name mysql55 -v volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root mysql:latest
+
+Login
+docker exec -it mysql55 mysql -u root -p
+
+show databases;
+
+Conclusion: The previous data is visible when we attache the same volume to the new databases;
+
+______________________________________________________________________________
+
+
+
+

@@ -1,0 +1,7 @@
+
+Q.How does Terraform know to create the VPC before the subnet?
+
+---> Subnets is depends on VPC. so 1st create vpc then create subnet. and attch vpc there.
+
+Q.What would happen if you tried to create the subnet before the VPC existed?
+---> aws will reject this request. Error is showing 

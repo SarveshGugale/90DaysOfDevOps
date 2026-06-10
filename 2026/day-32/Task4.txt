@@ -1,0 +1,40 @@
+### Task 4: Docker Networking Basics
+1. List all Docker networks on your machine
+2. Inspect the default `bridge` network
+3. Run two containers on the default bridge — can they ping each other by **name**?
+4. Run two containers on the default bridge — can they ping each other by **IP**?
+
+
+
+docker network ls
+docker network inspect bridge
+
+step 1
+docker run -dit --name container1 ubuntu
+docker run -dit --name container2 ubuntu
+
+Step 2 Install Ping Tool (inside both containers)
+docker exec -it container1 bash
+apt update && apt install -y iputils-ping
+exit
+
+docker exec -it container2 bash
+apt update && apt install -y iputils-ping
+exit
+
+step 3
+docker exec -it container2 ping container1
+
+Error showing:  ping: container1: Name or service not known
+
+Step 4 They ping each other by IP & O/P is 172.17.0.2
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' container1
+
+step 5
+docker exec -it container2 ping 172.17.0.2
+PING 172.17.0.2 (172.17.0.2) 56(84) bytes of data.
+64 bytes from 172.17.0.2: icmp_seq=1 ttl=64 time=0.072 ms
+
+Conclusion : If both container in default bridge network. 
+They ping each other by IP address not able ping through DNS name.
+

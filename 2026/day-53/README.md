@@ -76,7 +76,7 @@ ClusterIP is the default Service type. It gives your Pods a stable internal IP t
 
 Create `clusterip-service.yaml`:
 
-```yaml
+```yaml 
 apiVersion: v1
 kind: Service
 metadata:
@@ -86,7 +86,7 @@ spec:
   selector:
     app: web-app
   ports:
-  - port: 80
+  - port: 80 
     targetPort: 80
 ```
 

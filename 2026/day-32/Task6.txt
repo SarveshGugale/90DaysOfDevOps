@@ -1,0 +1,25 @@
+Task 6: Put It Together
+1. Create a custom network
+2. Run a **database container** (MySQL/Postgres) on that network with a volume for data
+3. Run an **app container** (use any image) on the same network
+4. Verify the app container can reach the database by container name
+
+
+Step 1 create custom network
+docker network ls 
+docker network create my-app-net
+
+Step 2 Mydatabase run on same network
+docker run -d --name mysql21 --network my-app-net -v volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root mysql:latest
+
+Step 3 run app container on same network
+docker run -dit --name app1 --network my-app-net nginx
+
+Step 4 verfiy app container reach to databsse container
+
+docker ps
+docker exec -it (container name) bash
+apt update && apt install -y iputils-ping
+ping mysql21
+
+conclusion: It's able to ping to container to databe bcz they both on custom network 

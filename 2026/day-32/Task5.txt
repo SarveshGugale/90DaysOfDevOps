@@ -1,0 +1,26 @@
+### Task 5: Custom Networks
+1. Create a custom bridge network called `my-app-net`
+2. Run two containers on `my-app-net`
+3. Can they ping each other by **name** now?
+4. Write in your notes: Why does custom networking allow name-based communication but the default bridge doesn't?
+
+Step 1 create custom bridge network
+ docker network create my-app-net
+
+Step 2 Run two containers on `my-app-net`
+ docker run -dit --name app1 --network my-app-net nginx
+ docker run -dit --name app2 --network my-app-net nginx
+
+Step 3: Test Connectivity (Name-based)
+
+Install ping tool (inside one container):
+docker exec -it app2 bash
+apt update && apt install -y iputils-ping
+ping app1
+64 bytes from app1.my-app-net (172.18.0.2): icmp_seq=40 ttl=64 time=0.060 ms
+64 bytes from app1.my-app-net (172.18.0.2): icmp_seq=40 ttl=64 time=0.060 ms
+
+step 4
+
+
+

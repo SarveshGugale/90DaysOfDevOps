@@ -29,8 +29,14 @@ terraform state show aws_vpc.<name>               # Every attribute of the VPC
 
 Answer:
 1. How many resources does Terraform track?
+---> Terraform tracking seven 7 resources
+---> verify terraform state list | wc -l
+
 2. What attributes does the state store for an EC2 instance? (hint: way more than what you defined)
+---> id,ARN,instance_state,public_ip,private_ip,az,private dns
+
 3. Open `terraform.tfstate` in an editor -- find the `serial` number. What does it represent?
+---> The serial number is the version counter of the state file.
 
 ---
 

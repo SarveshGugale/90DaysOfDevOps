@@ -1,0 +1,46 @@
+
+1. What information does the state file store about each resource?
+
+--> Terraform state file store our current real infrastructure details.
+It maps terraform confirgration to actual could resources & keep metada like resources ID's,attribute,dependency,sensitive data.
+
+
+2.Why should you never manually edit the state file?
+
+---> We should not do manually changes on tfstate file bcz terraform is single source of truth of our infra.
+ manually changes can currupt the infrastructure, resource maping.
+
+ 
+ 3. Why should the state file not be committed to Git?
+
+ ---> The Terraform state file should not be committed to Git.
+  because it contains sensitive infrastructure information and changes frequently.
+
+
+Q. Terraform lifecycle Policy [IMP]
+
+1. Prevent_destory: accidently if someone try to run command terraform destroy. 
+then its throving an "Error: Instance can't be delete"
+
+ex: production level Instaces, s3 buckets try to delete accidently.
+
+lifecycle {
+    Prevent_destory = true
+}
+
+2. Create_before_destroy: We tell to terraform to create a new resource first then you delete old one.
+
+lifecycle {
+    Create_before_destroy = true
+}
+
+3. Ingore changes: We tell terraform to ignore update specifice resource attribute
+ex: updating tags 
+
+lifecycle {
+    ignore_changes = [
+        tags
+  ]
+}
+
+

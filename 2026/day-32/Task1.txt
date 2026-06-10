@@ -1,0 +1,50 @@
+Task 1: The Problem
+1. Run a Postgres or MySQL container
+2. Create some data inside it (a table, a few rows — anything)
+3. Stop and remove the container
+4. Run a new one — is your data still there?
+______________________________________________________________________________
+
+Step 1 create database
+
+docker run -d --name mysql11 -e MYSQL_ROOT_PASSWORD=root mysql:latest
+Login
+docker exec -it mysql11 mysql -u root -p
+______________________________________________________________________________
+
+Step 2 Create some data rows , coloum
+
+CREATE DATABASE devopsdb;
+Use devopsdb;
+
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    role VARCHAR(50)
+);
+
+Insert Data
+
+INSERT INTO employees (name, role) VALUES
+('Sarvesh', 'DevOps Engineer'),
+('Amit', 'Backend Developer'),
+('Neha', 'QA Engineer');
+('dipak', 'HR Manager');
+
+vefiy SELECT * FROM employees;
+______________________________________________________________________________
+
+step 3 Stop and remove the container
+docker stop e0f08fa34b6d  && docker rm e0f08fa34b6d 
+______________________________________________________________________________
+
+step 4 create a new container and check the data is ther or not 
+docker run -d --name mysql12 -e MYSQL_ROOT_PASSWORD=root mysql:latest
+Login
+docker exec -it mysql12 mysql -u root -p
+Pass: root
+Verify show databases;
+
+Conclusion is data is deleted bcz we not attached the volume.
+______________________________________________________________________________
+
